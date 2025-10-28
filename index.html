@@ -1,0 +1,926 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>People & Culture — Meghalaya</title>
+    <link href="https://fonts.cdnfonts.com/css/satoshi" rel="stylesheet" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <style>
+      :root {
+        --primary: #0b0f19;
+        --secondary: #1a2332;
+        --accent: #6caa23;
+        --accent-light: #6caa23;
+        --accent-dark: #6caa23;
+        --text: #ffffff;
+        --text-light: #e4e4e4;
+        --text-muted: #b0b0b0;
+        --card-bg: rgba(255, 255, 255, 0.08);
+        --card-border: rgba(255, 255, 255, 0.1);
+        --transition: all 0.3s ease;
+        --border-radius: 16px;
+        --shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        --glass-bg: rgba(255, 255, 255, 0.05);
+        --glass-border: rgba(255, 255, 255, 0.1);
+        --glass-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Satoshi", sans-serif;
+      }
+
+      body {
+        background: var(--primary);
+        color: var(--text);
+        overflow-x: hidden;
+        line-height: 1.6;
+      }
+
+      /* ===== HERO SECTION ===== */
+      .hero {
+        position: relative;
+        height: 100vh;
+        background: linear-gradient(
+            rgba(11, 15, 25, 0.7),
+            rgba(11, 15, 25, 0.9)
+          ),
+          url("https://api.trekpanda.in/uploads/river%20mountains%20meghalaya.jpg")
+            center/cover no-repeat;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        padding: 0 1.5rem;
+        overflow: hidden;
+      }
+
+      .hero::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: radial-gradient(
+            circle at 20% 80%,
+            rgba(255, 204, 0, 0.1) 0%,
+            transparent 50%
+          ),
+          radial-gradient(
+            circle at 80% 20%,
+            rgba(26, 35, 50, 0.3) 0%,
+            transparent 50%
+          );
+        z-index: 1;
+      }
+
+      .hero-content {
+        position: relative;
+        max-width: 800px;
+        z-index: 2;
+        background: var(--glass-bg);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        border: 1px solid var(--glass-border);
+        border-radius: var(--border-radius);
+        padding: 3rem;
+        box-shadow: var(--glass-shadow);
+      }
+
+      .hero h1 {
+        font-size: 3.5rem;
+        line-height: 1.2;
+        margin-bottom: 1.5rem;
+        background: linear-gradient(to right, #fff, var(--accent-light));
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+      }
+
+      .hero p {
+        font-size: 1.2rem;
+        color: var(--text-light);
+        line-height: 1.8;
+        margin-bottom: 2rem;
+      }
+
+      .scroll-indicator {
+        position: absolute;
+        bottom: 30px;
+        left: 50%;
+        transform: translateX(-50%);
+        color: var(--text-light);
+        font-size: 1.5rem;
+        animation: bounce 2s infinite;
+        z-index: 2;
+      }
+
+      @keyframes bounce {
+        0%,
+        20%,
+        50%,
+        80%,
+        100% {
+          transform: translateY(0) translateX(-50%);
+        }
+        40% {
+          transform: translateY(-10px) translateX(-50%);
+        }
+        60% {
+          transform: translateY(-5px) translateX(-50%);
+        }
+      }
+
+      /* ===== TRIBES SECTION ===== */
+      .tribes {
+        padding: 100px 20px;
+        background: var(--secondary);
+        position: relative;
+      }
+
+      .tribes::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: radial-gradient(
+          circle at 10% 20%,
+          rgba(255, 204, 0, 0.05) 0%,
+          transparent 50%
+        );
+        pointer-events: none;
+      }
+
+      .section-header {
+        text-align: center;
+        margin-bottom: 4rem;
+        position: relative;
+      }
+
+      .section-header h2 {
+        font-size: 2.5rem;
+        margin-bottom: 1rem;
+        color: var(--text);
+        position: relative;
+        display: inline-block;
+      }
+
+      .section-header h2::after {
+        content: "";
+        position: absolute;
+        bottom: -10px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 80px;
+        height: 3px;
+        background: var(--accent);
+        border-radius: 2px;
+      }
+
+      .section-header p {
+        max-width: 700px;
+        margin: 0 auto;
+        color: var(--text-light);
+        font-size: 1.1rem;
+      }
+
+      .tribes-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 2rem;
+        max-width: 1200px;
+        margin: 0 auto;
+      }
+
+      .tribe-card {
+        background: var(--glass-bg);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        border: 1px solid var(--glass-border);
+        border-radius: var(--border-radius);
+        overflow: hidden;
+        transition: var(--transition);
+        box-shadow: var(--glass-shadow);
+      }
+
+      .tribe-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+      }
+
+      .tribe-img {
+        height: 250px;
+        overflow: hidden;
+      }
+
+      .tribe-img img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: var(--transition);
+      }
+
+      .tribe-card:hover .tribe-img img {
+        transform: scale(1.05);
+      }
+
+      .tribe-content {
+        padding: 1.5rem;
+      }
+
+      .tribe-content h3 {
+        font-size: 1.5rem;
+        margin-bottom: 0.5rem;
+        color: var(--accent);
+      }
+
+      .tribe-content p {
+        color: var(--text-light);
+        margin-bottom: 1rem;
+      }
+
+      .tribe-features {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+        margin-top: 1rem;
+      }
+
+      .tribe-features a {
+        text-decoration: none;
+        padding: 0.3rem 0.8rem;
+        background: var(--accent);
+        border-radius: 20px;
+        font-size: 0.8rem;
+        font-weight: 300;
+        color: white;
+      }
+
+      .tribe-feature {
+        background: rgba(255, 204, 0, 0.1);
+        color: var(--accent-light);
+        padding: 0.3rem 0.8rem;
+        border-radius: 20px;
+        font-size: 0.8rem;
+        font-weight: 500;
+        border: 1px solid rgba(206, 204, 195, 0.2);
+      }
+
+      /* ===== MATRILINEAL SECTION ===== */
+      .matrilineal {
+        padding: 100px 20px;
+        background: var(--primary);
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .matrilineal::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: radial-gradient(
+          circle at 90% 80%,
+          rgba(255, 204, 0, 0.05) 0%,
+          transparent 50%
+        );
+        pointer-events: none;
+      }
+
+      .matrilineal-content {
+        max-width: 1200px;
+        margin: 0 auto;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 4rem;
+        align-items: center;
+      }
+
+      .matrilineal-text {
+        padding-right: 2rem;
+      }
+
+      .matrilineal-text h2 {
+        font-size: 2.5rem;
+        margin-bottom: 1.5rem;
+        color: var(--accent);
+        position: relative;
+        display: inline-block;
+      }
+
+      .matrilineal-text h2::after {
+        content: "";
+        position: absolute;
+        bottom: -10px;
+        left: 0;
+        width: 80px;
+        height: 3px;
+        background: var(--accent);
+        border-radius: 2px;
+      }
+
+      .matrilineal-text p {
+        color: var(--text-light);
+        font-size: 1.1rem;
+        line-height: 1.8;
+        margin-bottom: 1.5rem;
+      }
+
+      .matrilineal-features {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1rem;
+        margin-top: 2rem;
+      }
+
+      .feature {
+        display: flex;
+        align-items: flex-start;
+        gap: 1rem;
+        background: var(--glass-bg);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        border: 1px solid var(--glass-border);
+        border-radius: var(--border-radius);
+        padding: 1.5rem;
+        transition: var(--transition);
+      }
+
+      .feature:hover {
+        transform: translateX(5px);
+        box-shadow: var(--glass-shadow);
+      }
+
+      .feature-icon {
+        background: rgba(255, 204, 0, 0.1);
+        color: var(--accent);
+        width: 50px;
+        height: 50px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        font-size: 1.2rem;
+        border: 1px solid rgba(255, 204, 0, 0.2);
+      }
+
+      .feature-text h4 {
+        color: var(--accent-light);
+        margin-bottom: 0.5rem;
+      }
+
+      .feature-text p {
+        color: var(--text-light);
+        margin-bottom: 0;
+        font-size: 1rem;
+      }
+
+      .matrilineal-visual {
+        position: relative;
+        height: 500px;
+        border-radius: var(--border-radius);
+        overflow: hidden;
+        box-shadow: var(--glass-shadow);
+        border: 1px solid var(--glass-border);
+      }
+
+      .matrilineal-visual::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(
+          to bottom,
+          transparent 0%,
+          rgba(11, 15, 25, 0.3) 100%
+        );
+        z-index: 1;
+      }
+
+      .matrilineal-visual img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+
+      /* ===== FISHING SECTION ===== */
+      .fishing {
+        padding: 100px 20px;
+        background: var(--secondary);
+        position: relative;
+      }
+
+      .fishing::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: radial-gradient(
+          circle at 30% 40%,
+          rgba(255, 204, 0, 0.05) 0%,
+          transparent 50%
+        );
+        pointer-events: none;
+      }
+
+      .fishing-content {
+        max-width: 1200px;
+        margin: 0 auto;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 4rem;
+        align-items: center;
+      }
+
+      .fishing-visual {
+        position: relative;
+        height: 500px;
+        border-radius: var(--border-radius);
+        overflow: hidden;
+        box-shadow: var(--glass-shadow);
+        border: 1px solid var(--glass-border);
+      }
+
+      .fishing-visual::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(
+          to bottom,
+          transparent 0%,
+          rgba(11, 15, 25, 0.3) 100%
+        );
+        z-index: 1;
+      }
+
+      .fishing-visual img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+
+      .fishing-text {
+        padding-left: 2rem;
+      }
+
+      .fishing-text h2 {
+        font-size: 2.5rem;
+        margin-bottom: 1.5rem;
+        color: var(--accent);
+        position: relative;
+        display: inline-block;
+      }
+
+      .fishing-text h2::after {
+        content: "";
+        position: absolute;
+        bottom: -10px;
+        left: 0;
+        width: 80px;
+        height: 3px;
+        background: var(--accent);
+        border-radius: 2px;
+      }
+
+      .fishing-text p {
+        color: var(--text-light);
+        font-size: 1.1rem;
+        line-height: 1.8;
+        margin-bottom: 1.5rem;
+      }
+
+      .fishing-stats {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1.5rem;
+        margin-top: 2rem;
+      }
+
+      .stat {
+        text-align: center;
+        padding: 1.5rem;
+        background: var(--glass-bg);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        border: 1px solid var(--glass-border);
+        border-radius: var(--border-radius);
+        transition: var(--transition);
+      }
+
+      .stat:hover {
+        transform: translateY(-5px);
+        box-shadow: var(--glass-shadow);
+      }
+
+      .stat-number {
+        font-size: 2.5rem;
+        font-weight: 700;
+        color: var(--accent);
+        margin-bottom: 0.5rem;
+      }
+
+      .stat-label {
+        color: var(--text-light);
+        font-size: 0.9rem;
+      }
+
+      /* ===== CULTURE SECTION ===== */
+      .culture {
+        padding: 100px 20px;
+        display: flex;
+        flex-direction: column;
+        gap: 100px;
+        align-items: center;
+        max-width: 1200px;
+        margin: 0 auto;
+        position: relative;
+      }
+
+      .culture::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: radial-gradient(
+          circle at 70% 30%,
+          rgba(255, 204, 0, 0.05) 0%,
+          transparent 50%
+        );
+        pointer-events: none;
+      }
+
+      .culture-card {
+        display: flex;
+        flex-direction: column;
+        max-width: 1000px;
+        border-radius: var(--border-radius);
+        overflow: hidden;
+        background: var(--glass-bg);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        border: 1px solid var(--glass-border);
+        box-shadow: var(--glass-shadow);
+        transition: var(--transition);
+      }
+
+      .culture-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+      }
+
+      .culture-card img {
+        width: 100%;
+        height: 400px;
+        object-fit: cover;
+      }
+
+      /* ===== ANIMATIONS ===== */
+      .fade {
+        opacity: 0;
+        transform: translateY(40px);
+        transition: all 0.8s ease;
+      }
+
+      .fade.show {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      /* ===== RESPONSIVE DESIGN ===== */
+      @media (min-width: 768px) {
+        .culture-card {
+          flex-direction: row;
+          max-height: 400px;
+        }
+
+        .culture-card:nth-child(even) {
+          flex-direction: row-reverse;
+        }
+
+        .culture-card img {
+          width: 45%;
+          height: auto;
+        }
+      }
+
+      @media (max-width: 1024px) {
+        .matrilineal-content,
+        .fishing-content {
+          grid-template-columns: 1fr;
+          gap: 3rem;
+        }
+
+        .matrilineal-text,
+        .fishing-text {
+          padding: 0;
+        }
+
+        .matrilineal-visual,
+        .fishing-visual {
+          height: 400px;
+        }
+      }
+
+      @media (max-width: 768px) {
+        .hero h1 {
+          font-size: 2.5rem;
+        }
+
+        .hero p {
+          font-size: 1rem;
+        }
+
+        .section-header h2 {
+          font-size: 2rem;
+        }
+
+        .matrilineal-text h2,
+        .fishing-text h2 {
+          font-size: 2rem;
+        }
+
+        .fishing-stats {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="hero-content">
+        <h1>People & Culture of Meghalaya</h1>
+        <p>
+          Meghalaya — the "Abode of Clouds" — is home to the <b>Khasis</b>,
+          <b>Jaintias</b>, and <b>Garos</b>, each with a language, dress, and
+          story of their own. Women lead family life through matrilineal
+          traditions, and the people live in harmony with nature, music, and
+          festivals that celebrate gratitude and unity.
+        </p>
+      </div>
+      <div class="scroll-indicator">
+        <i class="fas fa-chevron-down"></i>
+      </div>
+    </section>
+
+    <!-- Tribes Section -->
+    <section class="tribes" id="tribes">
+      <div class="section-header">
+        <h2>The Tribal Heritage</h2>
+        <p>
+          Discover the three major tribes that form the cultural backbone of
+          Meghalaya
+        </p>
+      </div>
+      <div class="tribes-grid">
+        <div class="tribe-card fade">
+          <div class="tribe-img">
+            <img
+              src="https://static.toiimg.com/photo/51795518/.jpg"
+              alt="Khasi Tribe"
+            />
+          </div>
+          <div class="tribe-content">
+            <h3>Khasi Tribe</h3>
+            <p>
+              The largest tribal community in Meghalaya, known for their rich
+              oral traditions and vibrant festivals.
+            </p>
+            <div class="tribe-features">
+              <span class="tribe-feature">Matrilineal Society</span>
+              <span class="tribe-feature">Nongkrem Dance</span>
+              <span class="tribe-feature">Monoliths</span>
+              <a
+                href="https://en.wikipedia.org/wiki/Khasi_people"
+                target="_blank"
+                class="tribe-more"
+                >More</a
+              >
+            </div>
+          </div>
+        </div>
+
+        <div class="tribe-card fade">
+          <div class="tribe-img">
+            <img
+              src="https://mediaindia.eu/wp-content/uploads/2021/01/Group-of-garo.jpg"
+              alt="Garo Tribe"
+            />
+          </div>
+          <div class="tribe-content">
+            <h3>Garo Tribe</h3>
+            <p>
+              Known for their Wangala festival and intricate weaving traditions
+              that reflect their connection to nature.
+            </p>
+            <div class="tribe-features">
+              <span class="tribe-feature">Wangala Festival</span>
+              <span class="tribe-feature">Bamboo Crafts</span>
+              <span class="tribe-feature">Dakmanda Weaving</span>
+              <a
+                href="https://en.wikipedia.org/wiki/Garo_people"
+                target="_blank"
+                class="tribe-more"
+                >More</a
+              >
+            </div>
+          </div>
+        </div>
+
+        <div class="tribe-card fade">
+          <div class="tribe-img">
+            <img
+              src="https://media.assettype.com/newindianexpress%2F2025-03-08%2F4ww8t6fs%2FMeghalaya-Khasi-Community.jpg?rect=0%2C0%2C4272%2C2403&w=480&auto=format%2Ccompress&fit=max"
+              alt="Jaintia Tribe"
+            />
+          </div>
+          <div class="tribe-content">
+            <h3>Jaintia Tribe</h3>
+            <p>
+              Renowned for their traditional dance forms and the Behdeinkhlam
+              festival celebrating victory over diseases.
+            </p>
+            <div class="tribe-features">
+              <span class="tribe-feature">Behdeinkhlam</span>
+              <span class="tribe-feature">Lynti Dance</span>
+              <span class="tribe-feature">Stone Carving</span>
+              <a
+                href="https://en.wikipedia.org/wiki/Pnar_people"
+                target="_blank"
+                class="tribe-more"
+                >More</a
+              >
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Matrilineal Section -->
+    <section class="matrilineal">
+      <div class="matrilineal-content">
+        <div class="matrilineal-text">
+          <h2>The Matrilineal Structure</h2>
+          <p>
+            All cultures have unique facets and aspects, but the three main
+            tribes of Meghalaya have a cultural practice that is found in few
+            other communities across India - the matrilineal structure of the
+            families.
+          </p>
+          <p>
+            Simply put, this is a system in which the woman is the custodian of
+            the family. After their wedding, her husband moves into her home.
+            Their children trace their lineage through the mother's bloodline
+            and take her clan's name as theirs.
+          </p>
+          <p>
+            Additionally, the mother's ancestral property is passed down to the
+            <em>khun khatduh</em> (youngest daughter) of the house, who usually
+            continues to live in it even after she gets married.
+          </p>
+        </div>
+        <div class="matrilineal-visual fade">
+          <img
+            src="https://upload.wikimedia.org/wikipedia/commons/1/1c/Khasi_Girls.jpg"
+            alt="Women of Meghalaya"
+          />
+        </div>
+      </div>
+      <div class="matrilineal-features">
+        <div class="feature">
+          <div class="feature-icon">
+            <i class="fas fa-female"></i>
+          </div>
+          <div class="feature-text">
+            <h4>Female Custodianship</h4>
+            <p>Women are the custodians of family heritage and property</p>
+          </div>
+        </div>
+        <div class="feature">
+          <div class="feature-icon">
+            <i class="fas fa-home"></i>
+          </div>
+          <div class="feature-text">
+            <h4>Husband Moves In</h4>
+            <p>
+              After marriage, the husband relocates to the wife's family home
+            </p>
+          </div>
+        </div>
+        <div class="feature">
+          <div class="feature-icon">
+            <i class="fas fa-dna"></i>
+          </div>
+          <div class="feature-text">
+            <h4>Matrilineal Lineage</h4>
+            <p>Children trace lineage through the mother's bloodline</p>
+          </div>
+        </div>
+        <div class="feature">
+          <div class="feature-icon">
+            <i class="fas fa-gem"></i>
+          </div>
+          <div class="feature-text">
+            <h4>Youngest Daughter Inheritance</h4>
+            <p>The khun khatduh inherits ancestral property</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Fishing Section -->
+    <section class="fishing">
+      <div class="fishing-content">
+        <div class="fishing-visual fade">
+          <img
+            src="https://wanderon-images.gumlet.io/blogs/new/2024/12/equipment-used-for-angling-in-meghalaya.jpg"
+            alt="Fishing in Meghalaya"
+          />
+        </div>
+        <div class="fishing-text">
+          <h2>Fishing Culture</h2>
+          <p>
+            Due to the abundant rain that Meghalaya receives, its landscape is
+            crisscrossed with rivers and dotted with lakes and ponds. Not
+            surprisingly, fishing is not just an occupation but also a popular
+            form of recreation.
+          </p>
+          <p>
+            And the locals take it very seriously indeed. Angling competitions
+            are very popular here, and anglers travel across the state to
+            participate in them. The stakes are high and prizes are often in the
+            six figures!
+          </p>
+
+          <div class="fishing-stats">
+            <div class="stat">
+              <div class="stat-number">100+</div>
+              <div class="stat-label">Rivers & Streams</div>
+            </div>
+            <div class="stat">
+              <div class="stat-number">50+</div>
+              <div class="stat-label">Annual Competitions</div>
+            </div>
+            <div class="stat">
+              <div class="stat-number">₹6L+</div>
+              <div class="stat-label">Prize Money</div>
+            </div>
+            <div class="stat">
+              <div class="stat-number">1000+</div>
+              <div class="stat-label">Active Anglers</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <script>
+      // Fade-in on scroll
+      const fadeElements = document.querySelectorAll(".fade");
+
+      const fadeInOnScroll = () => {
+        fadeElements.forEach((el) => {
+          const rect = el.getBoundingClientRect();
+          if (rect.top < window.innerHeight - 100) {
+            el.classList.add("show");
+          }
+        });
+      };
+
+      window.addEventListener("scroll", fadeInOnScroll);
+      fadeInOnScroll();
+
+      // Smooth scrolling for anchor links
+      document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+        anchor.addEventListener("click", function (e) {
+          e.preventDefault();
+          document.querySelector(this.getAttribute("href")).scrollIntoView({
+            behavior: "smooth",
+          });
+        });
+      });
+    </script>
+  </body>
+</html>
